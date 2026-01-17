@@ -1,55 +1,54 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A -> 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All principles and sections for CLI Todo Application
+Removed sections: N/A
+Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# CLI Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. In-Memory CLI Application
+Every implementation must be a command-line interface application with in-memory data storage only; No external databases or file persistence allowed; Application must run with `python src/main.py` entry point using Python 3.13+
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Standard Library Only
+Implementation must use only Python standard library modules; No external dependencies or packages allowed; Clean, minimal code structure required
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Complete Task Management (NON-NEGOTIABLE)
+All five required features must be implemented: Add Task, View/List Tasks, Update Task, Delete Task, Mark Task Complete/Incomplete; Each task must have id, title, description, and completed status
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Interactive Menu System
+Application must provide an intuitive CLI-based interactive menu system; User-friendly navigation and clear status indicators required
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Data Integrity
+Each task must maintain consistent structure with auto-incrementing IDs; Proper validation and error handling for all user inputs required
 
-### [PRINCIPLE_6_NAME]
+### VI. Minimalist Architecture
+Start with simple, clean code structure; Follow YAGNI principles; No over-engineering or unnecessary abstractions
 
+## Required Features and Constraints
 
-[PRINCIPLE__DESCRIPTION]
+The application must include these mandatory features:
+1. Add Task - with title and description
+2. View/List Tasks - with status indicators showing completion state
+3. Update Task - allowing modification of title and description
+4. Delete Task - by ID with confirmation
+5. Mark Task Complete/Incomplete - toggle completion status
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Data storage must be in-memory only (no database, no files), with every task containing:
+- id (auto-increment)
+- title
+- description
+- completed (boolean)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Standards
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All code must follow clean code principles with readable structure; Use simple Python standard library only; Entry point must be src/main.py; Application must run using: python src/main.py
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the CLI Todo Application project; All implementations must comply with these principles; Amendments require explicit documentation and approval; Version: 1.0.0
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-17 | **Last Amended**: 2026-01-17
